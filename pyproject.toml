@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "lxz25buy"
+version = "1.0.0"
+description = "25-Algorithm A-Share Quant Prediction & Trading Framework — zero-dependency, self-learning, battle-tested on the Chinese stock market (沪深主板)"
+readme = "README.md"
+requires-python = ">=3.8"
+license = { text = "MIT" }
+authors = [{ name = "李祥洲", email = "lxz2yuyu@outlook.com" }]
+keywords = ["quant", "a-share", "china-stock", "trading", "prediction", "algorithm", "backtest"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Financial and Insurance Industry",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Topic :: Office/Business :: Financial :: Investment",
+]
+
+[project.urls]
+Homepage = "https://github.com/Lxxz666/lxz-25buy"
+Repository = "https://github.com/Lxxz666/lxz-25buy"
+Documentation = "https://github.com/Lxxz666/lxz-25buy/blob/main/docs/ARCHITECTURE.md"
+
+[project.scripts]
+lxz-25buy = "lxz25buy.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["lxz25buy*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

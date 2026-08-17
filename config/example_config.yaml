@@ -1,0 +1,43 @@
+# lxz25buy example configuration
+# Copy to config/config.yaml and adjust. Every value is optional —
+# the framework runs with sensible defaults when this file is absent.
+
+# Data layer
+data:
+  sina_headers:
+    Referer: "https://finance.sina.com.cn"
+    User-Agent: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"
+  timeout_seconds: 15
+  max_daily_change_pct: 10.5   # sanity bound; values beyond are discarded
+
+# Risk control (A股铁律 — do not loosen casually)
+risk:
+  total_capital: 200000         # paper-trading starting capital
+  max_position_ratio: 0.60      # total position cap
+  max_single_ratio: 0.20        # single-stock cap
+  max_sector_ratio: 0.40        # same-sector cap
+  stop_loss_pct: 5.0            # per-position stop loss
+  forced_liquidation_drawdown: 5.0   # account drawdown -> liquidate
+  main_board_only: true         # 00/60 only; no ChiNext/STAR/BSE/ST
+
+# Entry gate
+entry:
+  min_score: 85
+  require_news_tailwind: true
+  require_main_capital_inflow: true
+  require_sentiment_warming: true
+
+# Self-learning
+learning:
+  learning_rate: 0.07
+  strict_error_bound_pct: 1.0   # correct = direction OK + error <= 1.0%
+  misjudge_penalty_multiplier: 2.0
+  weight_min: 0.05
+  weight_max: 3.0
+
+# Prediction magnitude calibration (bias corrections discovered in live trading)
+bias_corrections:
+  P-004: +0.37     # 筹码重心 fixed bias (percentage points)
+  P-005: +0.50     # 均线系统 fixed bias
+  P-001: clip      # 资金动力: clip beyond ±8%
+  system_magnitude: 0.5   # 系统性幅度衰减系数
